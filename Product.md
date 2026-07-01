@@ -4,6 +4,20 @@ LinkedIn automation built for AI-first professionals. Connect once, post forever
 
 ---
 
+## Who is this for?
+
+OgeonX LinkedIn Autopilot is built for people who need a professional LinkedIn presence but do not have time to maintain it manually.
+
+| Audience | How they use it |
+|----------|----------------|
+| **Freelancers and consultants** | Maintain visibility between client projects without spending 2+ hours per week on LinkedIn content. The Monday / Wednesday / Friday post cadence keeps you top-of-mind for inbound leads. |
+| **Job seekers (developers)** | Use `getRecentCommits` to post about what you're building every week. Recruiters who check your profile see 8 weeks of consistent shipping — not silence. |
+| **Marketing agencies** | Manage up to 10 client LinkedIn profiles from one dashboard (Team plan). AI generates tailored content for each account. |
+| **Technical founders** | Turn your building-in-public activity into a consistent content stream without hiring a content writer or community manager. |
+| **Enterprise employer branding teams** | Company page automation via `updateCompanyPage` and `postCompanyUpdate` tools. Custom AI prompts match your brand voice. |
+
+---
+
 ## The Problem
 
 LinkedIn now requires 3–5 posts per week for meaningful organic reach. A single quality post — researching a topic, drafting it, editing the tone, adding hashtags — takes 30 to 60 minutes. At three posts a week, that is roughly 2.5 hours of your time every week, just on LinkedIn.
@@ -30,7 +44,7 @@ Eight tools cover the full range of professional LinkedIn activity.
 | **Post Thought Leadership** | Generates and posts a Wednesday opinion piece on AI, tech, or your industry. Positions you as someone with a point of view — the highest-engagement post format on LinkedIn. |
 | **Post Weekly Roundup** | Posts a Friday digest of the week's most important developments. This format gets saved and reshared — consistently produces the highest reach of any weekly post type. |
 | **Post Article** | Publishes a long-form post (up to 3000 characters) with optional URL preview. Long-form content is indexed by Google and lives permanently on your profile, building findability beyond LinkedIn. |
-| **Search Jobs** | Searches LinkedIn for open roles matching your keywords and location, then composes a post about relevant opportunities — useful for signaling availability or helping your network. |
+| **Search Jobs** | Searches Remotive.io (remote roles) and Indeed Finland for open roles matching your keywords and location. Returns structured results — useful for signaling availability or helping your network find opportunities. |
 | **Get Recent Commits** | Reads your local git history and drafts a post about what you have been building. Shows technical momentum without revealing company secrets. |
 | **Get Profile** | Retrieves your LinkedIn name, headline, email, and ID. AI assistants like ChatGPT use this to personalize posts to match your actual background and seniority. |
 | **Post Update** | Full manual control. Tell your AI assistant exactly what to post and it posts it immediately. No friction, no copy-paste, no tab-switching. |
@@ -123,7 +137,7 @@ Yes. The post-generation logic lives in `src/tools/` — one file per tool. Edit
 The default templates are in English. To change the language, edit the relevant handler files in `src/tools/`. The LinkedIn API itself is language-agnostic — you can post in Finnish, German, or any other language by adjusting the text in those files.
 
 **How long does setup take?**
-About 30 minutes for a first-time setup, including creating the LinkedIn Developer App and configuring the tunnel. See the [Installation Guide](Installation.md) for step-by-step instructions.
+About 30 minutes for a first-time setup, including creating the LinkedIn Developer App and configuring the tunnel. See the [Installation Guide](Installation) for step-by-step instructions.
 
 **What happens if my computer restarts?**
 The server stops when your computer shuts down. Your LinkedIn session is persisted to disk and will be loaded when you restart the server. The Claude Code routines will fail while the server is offline and succeed again once you restart it. For always-on operation, use the Managed Hosting plan.
@@ -133,9 +147,27 @@ Yes. Set `LINKEDIN_ORG_ID` in your `.env` file to your organization's LinkedIn n
 
 ---
 
+## Roadmap
+
+These features are planned and in various stages of development. They are not yet available.
+
+| Feature | Status | Details |
+|---------|--------|---------|
+| **LinkedIn Partner API integration** | Planned | Enables native article publishing (full long-form articles, not posts), analytics read access, and higher rate limits. Requires LinkedIn Partner Program approval. |
+| **Comment auto-reply** | Planned | Automatically detect comments on your posts and draft reply suggestions for your approval. Reduces the time cost of managing post engagement. |
+| **Carousel post support** | Planned | LinkedIn carousel posts (document posts with multiple slides) significantly outperform text posts for reach. Will add a `postCarousel` tool that generates a multi-slide PDF. |
+| **Webhook / n8n native node** | Planned | A dedicated n8n node for OgeonX that replaces the generic HTTP node for easier visual workflow setup. |
+| **Multi-language templates** | Planned | Out-of-the-box Finnish, German, and French post templates — no manual prompt editing required. |
+| **Post performance analytics** | Planned | Fetch impression, reaction, and comment counts for recent posts via LinkedIn API and surface them in a weekly summary. |
+
+To follow development or request features: [GitHub Issues](https://github.com/OgeonX-Ai/linkedin-autopilot/issues)
+
+---
+
 ## Get Started
 
 - **Source code and self-hosted setup:** https://github.com/OgeonX-Ai/linkedin-autopilot
-- **Step-by-step installation:** [Installation Guide](Installation.md)
-- **Full API reference:** [API Reference](API-Reference.md)
+- **Step-by-step installation:** [Installation Guide](Installation)
+- **Full API reference:** [API Reference](API-Reference)
+- **Feature requests and questions:** [GitHub Issues](https://github.com/OgeonX-Ai/linkedin-autopilot/issues)
 - **Managed hosting and enterprise inquiries:** kim.harjamaki@prosimo.fi

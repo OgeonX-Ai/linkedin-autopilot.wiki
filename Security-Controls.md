@@ -28,7 +28,7 @@ This document maps the security controls implemented in OgeonX LinkedIn Autopilo
 **Status:** Implemented
 
 **Implementation:**
-- Top-level security policy is documented in `SECURITY.md` and `docs/iso27001/ISMS-OVERVIEW.md`
+- Top-level security policy is documented in [Security](Security) and [ISMS-Overview](ISMS-Overview)
 - `.env` file is excluded from version control by documented policy
 - `.gitignore` must include `.env`, `.sessions.json`, `.users.json`, and `dist/`
 - `CONTRIBUTING.md` documents secure development practices including prohibition on committing secrets
@@ -42,7 +42,7 @@ This document maps the security controls implemented in OgeonX LinkedIn Autopilo
 **Status:** Implemented
 
 **Implementation:**
-- Roles defined in `docs/iso27001/ISMS-OVERVIEW.md` Section 4
+- Roles defined in [ISMS-Overview](ISMS-Overview) Section 4
 - Single owner (Kim Harjamäki) holds all operational responsibilities for this single-operator deployment
 - Responsibility boundary with LinkedIn (external API, their own security controls) is documented in scope
 
@@ -66,7 +66,7 @@ This document maps the security controls implemented in OgeonX LinkedIn Autopilo
 **Status:** Implemented
 
 **Implementation:**
-- Data classification scheme defined in `docs/iso27001/DATA-CLASSIFICATION.md`
+- Data classification scheme defined in [Data-Classification](Data-Classification)
 - Four tiers: Public, Internal, Confidential, Restricted
 - All credentials classified as Restricted; user PII classified as Internal
 
@@ -117,7 +117,7 @@ This document maps the security controls implemented in OgeonX LinkedIn Autopilo
 
 **Implementation:**
 - Security vulnerability disclosure contact: `kim.harjamaki@prosimo.fi` (documented in `SECURITY.md`)
-- Incident response procedure in `docs/iso27001/INCIDENT-RESPONSE.md`
+- Incident response procedure in [Incident-Response](Incident-Response)
 - Server errors logged to stderr without embedding secrets
 
 ---
@@ -213,7 +213,7 @@ This document maps the security controls implemented in OgeonX LinkedIn Autopilo
 - `getRecentCommits` tool uses `spawnSync` with `shell: false` and an explicit argument array, preventing shell injection
 - `repoPath` parameter is validated to be an absolute path before being passed to git
 - Dependencies managed via `npm` with `package-lock.json` for reproducible installs
-- `npm audit` should be run quarterly (see review schedule in ISMS-OVERVIEW.md)
+- `npm audit` should be run quarterly (see review schedule in [ISMS-Overview](ISMS-Overview))
 
 ---
 

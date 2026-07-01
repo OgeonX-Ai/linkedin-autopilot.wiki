@@ -191,7 +191,7 @@ curl -X POST https://YOUR_TUNNEL_URL/routine/post-article \
 
 ### POST /routine/search-jobs
 
-Searches LinkedIn for open roles matching the provided criteria and posts the results.
+Searches Remotive.io (for remote roles) and Indeed Finland for open roles matching the provided criteria and returns the results. This endpoint does NOT search LinkedIn's job database — it queries third-party job boards.
 
 **Request body (JSON)**
 
@@ -211,7 +211,13 @@ Searches LinkedIn for open roles matching the provided criteria and posts the re
       "title": "Senior ML Engineer",
       "company": "Acme Corp",
       "location": "Helsinki, Finland",
-      "url": "https://www.linkedin.com/jobs/view/..."
+      "url": "https://remotive.io/job/1234567"
+    },
+    {
+      "title": "Backend Developer",
+      "company": "Finnish Startup Oy",
+      "location": "Helsinki, Finland",
+      "url": "https://fi.indeed.com/viewjob?jk=abc123"
     }
   ]
 }
@@ -239,7 +245,10 @@ Returns a 30-day signed JWT for the currently authenticated browser session. Thi
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "expiresIn": "30d"
+  "expires_in_days": 30,
+  "linkedinSub": "urn:li:person:abc123",
+  "linkedinName": "Kim Harjamäki",
+  "usage": "Add this as Authorization: Bearer <token> when calling /routine/post-ai-news"
 }
 ```
 
@@ -270,6 +279,56 @@ MCP calls require authentication via Bearer JWT or API key in the `Authorization
   }
 }
 ```
+
+**MCP initialize handshake**
+
+MCP clients must send an `initialize` request before making tool calls. This negotiates the protocol version and capabilities.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 0,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-06-18",
+    "clientInfo": {
+      "name": "my-client",
+      "version": "1.0.0"
+    },
+    "capabilities": {}
+  }
+}
+```
+
+**Initialize response**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 0,
+  "result": {
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+      "name": "linkedin-mcp",
+      "version": "1.0.0"
+    },
+    "capabilities": {
+      "tools": {}
+    }
+  }
+}
+```
+
+After initialize, send an `initialized` notification (no response expected), then proceed to tool calls:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "notifications/initialized"
+}
+```
+
+> Most MCP client libraries (OpenAI Codex, Claude Desktop, Claude Code) perform this handshake automatically. Manual HTTP callers must include it before any `tools/call` request.
 
 ---
 
@@ -459,7 +518,7 @@ Posts a long-form article with optional URL preview card.
 
 ### searchJobs
 
-Searches LinkedIn jobs and returns matching listings.
+Searches Remotive.io (for remote roles) and Indeed Finland for matching job listings. Returns up to 8 results with title, company, location, and URL. Does NOT search LinkedIn's job database.
 
 **Parameters**
 
@@ -533,6 +592,207 @@ Reads git history from a local repository and returns recent commit metadata for
   }
 }
 ```
+
+---
+
+## Company Page MCP Tools (via /mcp)
+
+These tools post content to or manage a LinkedIn company/organization page instead of a personal profile. They require the `LINKEDIN_ORG_ID` environment variable to be set to your organization's LinkedIn numeric ID. They require `w_organization_social` and `rw_organization_admin` scopes in addition to `w_member_social`.
+
+---
+
+### updateCompanyPage
+
+Updates the OgeonX AI LinkedIn company page profile — sets the About description (English + Finnish), tagline, specialties, and website URL via the LinkedIn API.
+
+**Parameters:** None.
+
+**Required env var:** `LINKEDIN_ORG_ID` must be set. Requires `rw_organization_admin` scope.
+
+**Example call**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "method": "tools/call",
+  "params": {
+    "name": "updateCompanyPage",
+    "arguments": {}
+  }
+}
+```
+
+**Example response**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Company page updated successfully."
+      }
+    ]
+  }
+}
+```
+
+---
+
+### postCompanyUpdate
+
+Posts a text update to the OgeonX AI LinkedIn company page. Use this for company brand content, product announcements, or company news — not personal insights.
+
+**Parameters**
+
+| Name | Type | Required | Constraints |
+|---|---|---|---|
+| `text` | string | Yes | 1–3000 characters |
+
+**Example call**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "method": "tools/call",
+  "params": {
+    "name": "postCompanyUpdate",
+    "arguments": {
+      "text": "OgeonX LinkedIn Autopilot v2.0 is out — now supports company page posting and carousel posts."
+    }
+  }
+}
+```
+
+---
+
+### postCompanyAINews
+
+Fetches a trending AI news headline from public RSS feeds and posts it to the company LinkedIn page. No parameters needed.
+
+**Parameters:** None.
+
+**Example call**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "method": "tools/call",
+  "params": {
+    "name": "postCompanyAINews",
+    "arguments": {}
+  }
+}
+```
+
+---
+
+### postCompanyThoughtLeadership
+
+Posts a thought-leadership insight about AI trends to the company LinkedIn page. Fetches a recent news item for context and composes an opinion-style post with a closing question.
+
+**Parameters:** None.
+
+**Example call**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "tools/call",
+  "params": {
+    "name": "postCompanyThoughtLeadership",
+    "arguments": {}
+  }
+}
+```
+
+---
+
+### postCompanyWeeklyRoundup
+
+Posts a weekly AI news roundup to the company LinkedIn page — curates top 5 stories into a save-worthy summary. Best posted on Fridays.
+
+**Parameters:** None.
+
+**Example call**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 13,
+  "method": "tools/call",
+  "params": {
+    "name": "postCompanyWeeklyRoundup",
+    "arguments": {}
+  }
+}
+```
+
+---
+
+### postCompanyArticle
+
+Posts a long-form article to the company LinkedIn page. Formatted with hashtags and posted as the company, not as the authenticated user.
+
+**Parameters**
+
+| Name | Type | Required | Constraints |
+|---|---|---|---|
+| `title` | string | Yes | Article headline, max 150 characters |
+| `body` | string | Yes | Article body, 50–2800 characters |
+| `topic` | string | No | `"ai"` \| `"tech"` \| `"startup"` \| `"future"` (default: `"ai"`) |
+| `sourceUrl` | string | No | URL for article preview card |
+
+**Example call**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "tools/call",
+  "params": {
+    "name": "postCompanyArticle",
+    "arguments": {
+      "title": "How OgeonX Automates LinkedIn for 500+ Professionals",
+      "body": "LinkedIn automation is no longer a luxury — it is infrastructure...",
+      "topic": "ai",
+      "sourceUrl": "https://ogeon.ai/blog/automation-case-study"
+    }
+  }
+}
+```
+
+---
+
+## Rate Limits
+
+### LinkedIn API
+
+LinkedIn does not publish exact rate limit numbers for the Marketing Developer Platform. In practice:
+
+- **Posting:** LinkedIn detects and suppresses accounts that post more than a few times per hour. The recommended maximum is 3 posts per day per account.
+- **Profile reads:** `/v2/userinfo` calls are lightweight and rate limits are generous; typical usage of 1 call per session is well within limits.
+- **429 Too Many Requests:** If LinkedIn returns 429, the server propagates the error as `502 {"ok":false,"error":"LinkedIn API error: ..."}`. Wait at least 1 hour before retrying.
+
+**Recommendation:** Use the Mon / Wed / Fri posting schedule built into the routine endpoints. Do not call posting endpoints in a loop.
+
+### Remotive.io (job search)
+
+Remotive.io is a free public API with no authentication required. Their informal rate limit is approximately 60 requests per minute. The `searchJobs` tool makes one request per call.
+
+### Indeed RSS feed
+
+Indeed's job search RSS feed is public and unauthenticated. No formal rate limit is published. The `searchJobs` tool makes one request per call to the RSS endpoint.
+
+### TechCrunch / MIT Tech Review / O'Reilly RSS feeds
+
+All RSS feeds used by `postAINews`, `postThoughtLeadership`, and `postWeeklyRoundup` are public HTTP endpoints. No authentication or rate limit applies. The server fetches these feeds once per tool call and does not cache them.
 
 ---
 

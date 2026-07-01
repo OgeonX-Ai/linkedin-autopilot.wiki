@@ -4,7 +4,31 @@ This guide takes you from a blank machine to a fully operational LinkedIn autopi
 
 ---
 
+## What you'll have at the end
+
+By the time you finish this guide you will have:
+
+- A running OgeonX MCP server on your local machine (port 3000)
+- A Cloudflare tunnel giving the server a public HTTPS URL
+- Your LinkedIn account connected via OAuth
+- A 30-day JWT token you can embed in Claude Code routines or any HTTP client
+- Automated posts firing on a Mon / Wed / Fri schedule (optional, Step 7)
+
+You will NOT need to keep a browser tab open. The server runs in a terminal window or process manager and posts automatically.
+
+---
+
 ## Prerequisites
+
+Before you start, make sure you have the following installed and available.
+
+| Requirement | Why | Get it |
+|---|---|---|
+| Node.js 20 or later | Runs the server | https://nodejs.org |
+| Git | Clone the repository | https://git-scm.com |
+| cloudflared CLI | Creates a public HTTPS tunnel to your local server | See Step 4 |
+| A LinkedIn account | The account that will post content | https://linkedin.com |
+| A LinkedIn Developer App | Provides the OAuth credentials | https://www.linkedin.com/developers/apps |
 
 Before you start, make sure you have the following installed and available.
 
@@ -93,7 +117,23 @@ ADMIN_SECRET=                 # Any string — protects GET /admin/users?secret=
 API_KEYS=
 ```
 
-**Important:** `SESSION_SECRET` must be at least 32 characters. The server refuses to start without it. Generate one using the command shown in the comment above.
+**Important:** `SESSION_SECRET` must be at least 32 characters. The server refuses to start without it. Generate one using the commands below.
+
+**Generating SESSION_SECRET — pick your shell:**
+
+```bash
+# Bash / macOS / Linux / Git Bash on Windows
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+```powershell
+# Windows PowerShell
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+# Or using PowerShell's own crypto (also valid):
+[System.Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+```
+
+Both commands produce a 44-character base64 string that exceeds the 32-character minimum. Paste the output as the value of `SESSION_SECRET`.
 
 ---
 
@@ -274,3 +314,19 @@ Use a named Cloudflare tunnel for a stable permanent URL: https://developers.clo
 ---
 
 You are now fully set up. The server will post to LinkedIn automatically on your schedule.
+
+---
+
+## Next steps
+
+Now that the server is running, choose the guide for your AI tool:
+
+| I use... | Go to... |
+|----------|----------|
+| Claude Code | [Claude Code Setup](Claude-Code-Setup) — create scheduled routines with copy-paste prompts |
+| OpenAI Codex CLI | [Codex Setup](Codex-Setup) — configure `~/.codex/config.yaml` for MCP |
+| ChatGPT Custom GPTs | [ChatGPT Setup](ChatGPT-Setup) — create a GPT Action with OAuth |
+| Google Agentspace | [Agentspace Setup](Agentspace-Setup) — register the OpenAPI connector |
+| n8n, Zapier, or HTTP | [API Reference](API-Reference) — use Bearer JWT or X-API-Key with any HTTP client |
+
+For a deep dive into how the server works internally, see [Architecture](Architecture).

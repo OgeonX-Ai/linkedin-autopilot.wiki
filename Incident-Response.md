@@ -11,7 +11,7 @@
 
 ## 1. Purpose and Scope
 
-This procedure defines how security incidents affecting OgeonX LinkedIn Autopilot are identified, classified, contained, eradicated, recovered from, and reviewed. It applies to all components within the ISMS scope as defined in `docs/iso27001/ISMS-OVERVIEW.md`.
+This procedure defines how security incidents affecting OgeonX LinkedIn Autopilot are identified, classified, contained, eradicated, recovered from, and reviewed. It applies to all components within the ISMS scope as defined in [ISMS-Overview](ISMS-Overview).
 
 ---
 
@@ -210,7 +210,7 @@ This procedure defines how security incidents affecting OgeonX LinkedIn Autopilo
    - Effectiveness of detection and response
    - Lessons learned
 
-2. **Update risk register** (`RISK-ASSESSMENT.md`) if the incident revealed an unidentified risk.
+2. **Update risk register** ([Risk-Assessment](Risk-Assessment)) if the incident revealed an unidentified risk.
 
 3. **Update this procedure** if any step was unclear, missing, or incorrect.
 

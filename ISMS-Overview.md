@@ -83,21 +83,21 @@ The ISMS is designed to ensure the following security properties for LinkedIn cr
 | 5.1 | Leadership and commitment | Applicable | Owner: Kim Harjamäki |
 | 5.2 | Policy | Applicable | See Section 6 below |
 | 5.3 | Roles, responsibilities and authorities | Applicable | See Section 5 below |
-| 6.1 | Actions to address risks | Applicable | See RISK-ASSESSMENT.md |
+| 6.1 | Actions to address risks | Applicable | See [Risk-Assessment](Risk-Assessment) |
 | 6.2 | Information security objectives | Applicable | Defined in Section 2 above |
 | 7.1 | Resources | Applicable | Single developer; Cloudflare free tier |
 | 7.2 | Competence | Applicable | Owner maintains TypeScript/security skills |
-| 7.3 | Awareness | Applicable | SECURITY.md and CONTRIBUTING.md in repository |
+| 7.3 | Awareness | Applicable | [Security](Security) and [Contributing](Contributing) in wiki; `SECURITY.md` and `CONTRIBUTING.md` in repository |
 | 7.4 | Communication | Applicable | Incident contact: kim.harjamaki@prosimo.fi |
 | 7.5 | Documented information | Applicable | This documentation set |
 | 8.1 | Operational planning and control | Applicable | Deployment procedures, secret rotation |
-| 8.2 | Information security risk assessment | Applicable | See RISK-ASSESSMENT.md |
-| 8.3 | Information security risk treatment | Applicable | See RISK-ASSESSMENT.md treatment column |
+| 8.2 | Information security risk assessment | Applicable | See [Risk-Assessment](Risk-Assessment) |
+| 8.3 | Information security risk treatment | Applicable | See [Risk-Assessment](Risk-Assessment) treatment column |
 | 9.1 | Monitoring, measurement, analysis and evaluation | Applicable | Log review, LinkedIn API error monitoring |
 | 9.2 | Internal audit | Applicable | Annual — see Section 7 |
 | 9.3 | Management review | Applicable | Annual — owner review |
 | 10.1 | Continual improvement | Applicable | Post-incident improvements, dependency updates |
-| 10.2 | Nonconformity and corrective action | Applicable | See INCIDENT-RESPONSE.md |
+| 10.2 | Nonconformity and corrective action | Applicable | See [Incident-Response](Incident-Response) |
 
 ---
 
@@ -154,12 +154,12 @@ This policy is reviewed annually by the ISMS Owner or following any significant 
 
 ## 7. Related Documents
 
-| Document | Location | Description |
+| Document | Wiki Page | Description |
 |---|---|---|
-| Risk Assessment and Treatment Plan | `docs/iso27001/RISK-ASSESSMENT.md` | ISO 27001 Annex A risk register |
-| Security Controls Implementation | `docs/iso27001/SECURITY-CONTROLS.md` | ISO 27002:2022 control mapping |
-| Access Control Policy | `docs/iso27001/ACCESS-CONTROL.md` | Authentication methods and privilege model |
-| Incident Response Procedure | `docs/iso27001/INCIDENT-RESPONSE.md` | P1–P4 incident classification and response |
-| Data Classification and Handling | `docs/iso27001/DATA-CLASSIFICATION.md` | Data inventory, GDPR, retention |
-| Security Policy (developer-facing) | `SECURITY.md` | Vulnerability disclosure, responsible disclosure |
-| Contributing Guidelines | `CONTRIBUTING.md` | Secure development practices |
+| Risk Assessment and Treatment Plan | [Risk-Assessment](Risk-Assessment) | ISO 27001 Annex A risk register |
+| Security Controls Implementation | [Security-Controls](Security-Controls) | ISO 27002:2022 control mapping |
+| Access Control Policy | [Access-Control](Access-Control) | Authentication methods and privilege model |
+| Incident Response Procedure | [Incident-Response](Incident-Response) | P1–P4 incident classification and response |
+| Data Classification and Handling | [Data-Classification](Data-Classification) | Data inventory, GDPR, retention |
+| Security Policy (developer-facing) | [Security](Security) | Vulnerability disclosure, responsible disclosure |
+| Contributing Guidelines | [Contributing](Contributing) | Secure development practices |
